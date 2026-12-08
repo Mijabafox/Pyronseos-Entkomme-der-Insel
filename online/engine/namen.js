@@ -24,17 +24,17 @@ export const REZEPT = {
   holzspeer: { name: 'Holzspeer', symbol: '🔱', wirkung: 'Waffe' },
   steinmachete: { name: 'Machete', symbol: '🗡️', wirkung: 'Waffe' },
   bandage: { name: 'Bandage', symbol: '🩹', wirkung: 'wird direkt eingesetzt: Herzen oder Wiederbelebung' },
-  lagerfeuer: { name: 'Lagerfeuer', symbol: '🔥', wirkung: 'wärmt (Frost, Mücken); am Strand Teil der Signalfeuer-Kette; heilt nicht' },
+  lagerfeuer: { name: 'Lagerfeuer', symbol: '🔥', wirkung: 'wärmt (Frost, Mücken); +2 Herzen beim Betreten oder Stehenbleiben; am Strand Teil des Signalfeuers' },
   shelter: { name: 'Shelter', symbol: '⛺', wirkung: '+4 Energie, Zug endet; Schutz vor Giftwolke und Frost' },
 };
 export const ENDE = {
-  floss: 'Flucht mit dem soliden Floss', notfloss: 'Flucht mit dem Not-Floss', signalfeuer: 'Rettung dank der Küstenfeuer-Kette',
+  floss: 'Flucht mit dem soliden Floss', notfloss: 'Flucht mit dem Not-Floss', signalfeuer: 'Rettung dank dem Signalfeuer',
   wrack: 'Flucht mit dem reparierten Flugzeugwrack', ueberlebender: 'Letzter Überlebender',
   lava: 'Der Vulkan ist ausgebrochen. Niemand ist entkommen.', alle_ko: 'Alle liegen gleichzeitig am Boden. Die Insel hat gewonnen.',
   abbruch: 'Partie abgebrochen (Zuglimit)',
 };
 export const FLUCHTWEG_VON_GRUND = { floss: 'floss', notfloss: 'floss', signalfeuer: 'feuer', wrack: 'wrack' };
-export const ENDE_KURZ = { floss: 'Solides Floss', notfloss: 'Not-Floss', signalfeuer: 'Küstenfeuer-Kette', wrack: 'Flugzeugwrack', ueberlebender: 'Letzter Überlebender', lava: 'Lava', alle_ko: 'Alle am Boden', abbruch: 'Abbruch' };
-export const WEG_NAME = { floss: 'Floss', feuer: 'Küstenfeuer-Kette', wrack: 'Flugzeugwrack' };
+export const ENDE_KURZ = { floss: 'Solides Floss', notfloss: 'Not-Floss', signalfeuer: 'Signalfeuer', wrack: 'Flugzeugwrack', ueberlebender: 'Letzter Überlebender', lava: 'Lava', alle_ko: 'Alle am Boden', abbruch: 'Abbruch' };
+export const WEG_NAME = { floss: 'Floss', feuer: 'Signalfeuer', wrack: 'Flugzeugwrack' };
 export const CHARAKTER_NAME = { ueberlebenskuenstler: 'Überlebenskünstler', jaeger: 'Jäger', kundschafter: 'Kundschafter', laeufer: 'Läufer', sanitaeter: 'Sanitäter', sammlerin: 'Sammlerin' };
 export const MODUS_KURZ = { koop: 'Koop', team: 'Team', pvp: 'PvP' };

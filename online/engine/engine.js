@@ -600,7 +600,7 @@ export function wrackGrund(s) {
   return Object.entries(kosten).every(([k, n]) => kasse[k] >= n) ? null : `${s.modus === 'pvp' ? 'du brauchst' : 'zusammen braucht ihr'} ${rohstoffText(kosten)}`;
 }
 
-// ---- Küstenfeuer-Kette ----
+// ---- Signalfeuer-Kette ----
 export function feuerZeile(s, personen) {
   const t = s.cfg.fluchtwege.feuer.tabelle;
   return t[String(personen)] ?? null;
@@ -659,11 +659,11 @@ function koopFeuerPruefen(s) {
   const fehlen = koopFeuerFehlende(s);
   if (fehlen === null) { s.kettenHinweis = false; return; }
   if (fehlen.length === 0) {
-    logAllgemein(s, 'Die Küstenfeuer-Kette brennt und alle stehen auf einem Feuerfeld – ein Schiff sieht das Signal und holt alle ab!');
+    logAllgemein(s, 'Die Signalfeuer-Kette brennt und alle stehen auf einem Feuerfeld – ein Schiff sieht das Signal und holt alle ab!');
     flucht(s, 'signalfeuer');
   } else if (!s.kettenHinweis) {
     s.kettenHinweis = true;
-    logAllgemein(s, 'Die Küstenfeuer-Kette brennt. Jetzt müssen alle Figuren auf ein Feuerfeld der Kette (niemand K.O.).');
+    logAllgemein(s, 'Die Signalfeuer-Kette brennt. Jetzt müssen alle Figuren auf ein Feuerfeld der Kette (niemand K.O.).');
   }
 }
 
@@ -672,7 +672,7 @@ function ketteSiegPruefen(s) {
   if (s.modus === 'koop' && s.cfg.fluchtwege.feuer.koopAlleAufFeuer) return koopFeuerPruefen(s);
   const info = ketteInfo(s);
   if (!info.fertig) return;
-  log(s, `entzündet das letzte Feuer der Küstenfeuer-Kette (${info.feuer} Feuer mit gültigem Abstand)${s.modus === 'koop' ? ' – ein Schiff sieht das Signal und holt alle ab!' : ' – ein Schiff sieht das Signal!'}`);
+  log(s, `entzündet das letzte Feuer der Signalfeuer-Kette (${info.feuer} Feuer mit gültigem Abstand)${s.modus === 'koop' ? ' – ein Schiff sieht das Signal und holt alle ab!' : ' – ein Schiff sieht das Signal!'}`);
   flucht(s, 'signalfeuer');
 }
 
@@ -877,7 +877,7 @@ function weitsichtWuerfeln(s) {
   s.zug.weitsichtOffen = k;
   s.zug.phase = k > 0 ? 'weitsicht_waehlen' : 'bewegung';
   s.zug.nachAufdecken = 'bewegung';
-  log(s, `Weitsicht: W${w} = ${r.wert}${r.glueck !== null ? ` (Glück: Neuwurf ${r.glueck}, das Bessere zählt)` : ''}${plus ? ` +${plus}` : ''} → ${k} Kachel${k === 1 ? '' : 'n'} aufdecken`);
+  log(s, `Weitsicht: W${w} = ${r.wert}${r.glueck !== null ? ` (Glück: Neuwurf ${r.glueck}, das Bessere zählt)` : ''}${plus ? ` +${plus}` : ''} → ${k} Plättchen aufdecken`);
 }
 
 function feldText(s, key) {
@@ -1075,7 +1075,7 @@ function bandageNutzen(s) {
   ausruestungNehmen(s, s.aktiv, 'bandage');
   const h = heilen(s, s.aktiv, s.cfg.crafting.bandageHerzen);
   zaehle(s, 'bandageGenutzt');
-  log(s, `benutzt eine Pflanzenbandage: +${h} Herzen`);
+  log(s, `benutzt eine Bandage: +${h} Herzen`);
 }
 
 function craften(s, rezept) {
@@ -1101,7 +1101,7 @@ function craften(s, rezept) {
       const h = s.cfg.crafting.lagerfeuerHerzen > 0 ? heilen(s, i, s.cfg.crafting.lagerfeuerHerzen) : 0;
       zaehle(s, 'feuerGebaut');
       if (zaehlt === false) zaehle(s, 'feuerUngueltig');
-      log(s, `craftet ${n.symbol} ${n.name}${h ? ` (+${h} Herzen)` : ''}${zaehlt === false ? ' – zählt nicht zur Küstenfeuer-Kette (Abstand zu klein)' : ''}`);
+      log(s, `craftet ${n.symbol} ${n.name}${h ? ` (+${h} Herzen)` : ''}${zaehlt === false ? ' – zählt nicht zur Signalfeuer-Kette (Abstand zu klein)' : ''}`);
       ketteSiegPruefen(s);
       return;
     }
@@ -1143,7 +1143,7 @@ function reanimieren(s, ziel) {
   const t = s.spieler[ziel];
   t.liegt = false; t.herzen = Math.min(herzenMax(s, t), s.cfg.figur.reanimationHerzen);
   zaehle(s, 'reanimiert');
-  log(s, `belebt ${t.name} mit einer Pflanzenbandage wieder (${t.herzen} Herzen)`);
+  log(s, `belebt ${t.name} mit einer Bandage wieder (${t.herzen} Herzen)`);
 }
 
 function flossBauen(s, art) {

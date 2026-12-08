@@ -113,11 +113,11 @@ export function validieren(cfg, opt = {}) {
   if (fw.feuer.aktiv) {
     aktiveWege.push('feuer');
     const zeile = fw.feuer.tabelle[String(personen)];
-    if (!zeile) F(`Küstenfeuer-Kette: keine Zeile für ${personen} ${personen === 1 ? 'Person' : 'Personen'} eingetragen.`);
+    if (!zeile) F(`Signalfeuer-Kette: keine Zeile für ${personen} ${personen === 1 ? 'Person' : 'Personen'} eingetragen.`);
     else {
-      if (zeile.feuer * zeile.abstand > STRANDRING) F(`Küstenfeuer-Kette: ${zeile.feuer} Feuer mal Abstand ${zeile.abstand} = ${zeile.feuer * zeile.abstand} passt nicht auf den Strandring (${STRANDRING} Felder).`);
-      if (!cfg.crafting.rezepte.lagerfeuer.aktiv) F('Küstenfeuer-Kette: Das Lagerfeuer-Rezept ist ausgeschaltet.');
-      else pruefeKosten(`Küstenfeuer-Kette (${zeile.feuer} Lagerfeuer)`, mal(cfg.crafting.rezepte.lagerfeuer.kosten, zeile.feuer));
+      if (zeile.feuer * zeile.abstand > STRANDRING) F(`Signalfeuer-Kette: ${zeile.feuer} Feuer mal Abstand ${zeile.abstand} = ${zeile.feuer * zeile.abstand} passt nicht auf den Strandring (${STRANDRING} Felder).`);
+      if (!cfg.crafting.rezepte.lagerfeuer.aktiv) F('Signalfeuer-Kette: Das Lagerfeuer-Rezept ist ausgeschaltet.');
+      else pruefeKosten(`Signalfeuer-Kette (${zeile.feuer} Lagerfeuer)`, mal(cfg.crafting.rezepte.lagerfeuer.kosten, zeile.feuer));
     }
     for (const [n, z] of Object.entries(fw.feuer.tabelle)) if (z.feuer * z.abstand > STRANDRING) W(`Küstenfeuer-Tabelle, Zeile ${n}: ${z.feuer} × ${z.abstand} passt nicht auf den Ring.`);
   }
