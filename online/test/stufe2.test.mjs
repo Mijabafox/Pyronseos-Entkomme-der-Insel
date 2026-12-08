@@ -101,7 +101,7 @@ test('1.3a Hinterhalt: Figur bleibt auf dem Feld, kleines Tier kostet 1 Herz (Sc
   assert.notEqual(s.aktiv, 0);
 });
 
-test('V13 Kompass bergen wie Abbauen: 0 Energie, Routenkarte verdeckt vor die Figur, Kompass aus dem Spiel, danach nur craften', async () => {
+test('v6 S. 18, 29: Kompass bergen wie Abbauen: 0 Energie, Routenkarte verdeckt vor die Figur, Kompass aus dem Spiel, Zug endet sofort', async () => {
   const s = partie(await standardLaden(), { seed: 5 });
   const v = feld(s, (f) => f.inhalt === 'vulkanfels');
   v.aufgedeckt = true;
@@ -109,11 +109,9 @@ test('V13 Kompass bergen wie Abbauen: 0 Energie, Routenkarte verdeckt vor die Fi
   assert.ok(hat(s, { typ: 'kompassBergen' }));
   ausfuehren(s, { typ: 'kompassBergen' });
   assert.ok(s.spieler[0].route);
-  assert.equal(s.spieler[0].energie, 3, 'kostet 0 Energie');
+  assert.ok(s.spieler[0].energie >= 3, 'kostet 0 Energie (ein neuer Tag kann +1 geben)');
   assert.equal(s.felder[v.key].kompass, false, 'der Kompass ist aus dem Spiel');
-  assert.equal(s.aktiv, 0, 'craften ist noch erlaubt');
-  assert.equal(s.zug.phase, 'aktion', 'wie nach dem Abbau');
-  assert.ok(erlaubteAktionen(s).every((a) => a.typ === 'craften' || a.typ === 'zugBeenden'), 'nur noch craften');
+  assert.notEqual(s.aktiv, 0, 'der Zug ist zu Ende (v6)');
 });
 
 test('1.5 + 1.8 Floss nur mit Routenkarte am Zielstrand, Kosten pro Person × Personen', async () => {
@@ -287,7 +285,7 @@ test('1.1 Werkzeug- und Waffennutzung erscheint im Log', async () => {
   b.aufgedeckt = true;
   const p = bereit(s, 0); p.feld = b.key; p.ausruestung.axt = true;
   ausfuehren(s, { typ: 'abbauen' });
-  assert.match(s.log.at(-1), /mit Steinaxt/);
+  assert.ok(s.log.some((l) => /mit Steinaxt/.test(l)), 'Abbau mit Steinaxt im Log');
   assert.equal(s.spieler[0].hand.holz, 3);
 });
 
