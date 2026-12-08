@@ -1,6 +1,6 @@
 # Offene Fragen zur Spielanleitung v6
 
-Punkte, die v6 nicht eindeutig regelt. Die Online-Version setzt jeweils den Vorschlag um, bis das Team entscheidet. Im Spiel sind diese Stellen als «Annahme» markiert.
+Punkte, die v6 nicht eindeutig regelt. Die Online-Version setzt jeweils den Vorschlag um, bis das Team entscheidet. Wo der Vorschlag neu ist, steht im Code ein Kommentar mit «OFFENE_FRAGEN», sonst entspricht er dem bisherigen Verhalten von V13.
 
 | Nr | Seite | Frage | Vorschlag (so umgesetzt) |
 |---|---|---|---|
