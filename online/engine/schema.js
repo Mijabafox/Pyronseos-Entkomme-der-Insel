@@ -45,7 +45,7 @@ const NAMEN = {
   fernKompass: 'Fern-Duell: Kompass raubbar', brennspritOben: 'Brennsprit unter den obersten Karten', holzspeer: 'Holzspeer', steinmachete: 'Stein-Machete',
   shelterZugende: 'Shelter: Erholen beendet den Zug', kleinVerschwindet: 'Kleines Tier verschwindet bei Niederlage',
   siegZurueckInBeutel: 'Besiegtes Tier zurück in den Beutel',
-  bandage: 'Pflanzenbandage', lagerfeuer: 'Lagerfeuer', shelter: 'Shelter', floss: 'Floss', ausruestung: 'Ausrüstung sichtbar für', marker: 'Bau-Marker',
+  bandage: 'Bandage', lagerfeuer: 'Lagerfeuer', shelter: 'Shelter', floss: 'Floss', ausruestung: 'Ausrüstung sichtbar für', marker: 'Bau-Marker',
 };
 
 const AUSWAHL = {

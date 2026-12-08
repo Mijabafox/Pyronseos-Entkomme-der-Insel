@@ -200,7 +200,7 @@ export function amBoden(s, i) {
   zaehle(s, 'amBoden');
   if (s.modus === 'pvp') return ausscheiden(s, i, 'hat keine Herzen mehr und scheidet aus – die Figur bleibt liegen und kann geplündert werden');
   s.spieler[i].liegt = true;
-  log(s, `ist K.O. – ${s.modus === 'team' ? `nur der Teampartner kann mit einer Bandage wiederbeleben${s.cfg.duelle?.teamPluendern ? ', das andere Team kann die Figur plündern' : ''}` : 'eine Mitspielerin oder ein Mitspieler kann mit einer Pflanzenbandage wiederbeleben'}`, i);
+  log(s, `ist K.O. – ${s.modus === 'team' ? `nur der Teampartner kann mit einer Bandage wiederbeleben${s.cfg.duelle?.teamPluendern ? ', das andere Team kann die Figur plündern' : ''}` : 'eine Mitspielerin oder ein Mitspieler kann mit einer Bandage wiederbeleben'}`, i);
 }
 
 // V13: Ausgeschieden (PvP K.O.). Die Figur bleibt mit ihrem ganzen Besitz liegen, bis jemand ihr Feld betritt (Plündern).

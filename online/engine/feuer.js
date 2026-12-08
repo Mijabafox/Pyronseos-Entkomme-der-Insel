@@ -1,4 +1,4 @@
-// Küstenfeuer-Kette: reine Rechenfunktionen (ohne Spielzustand).
+// Signalfeuer-Kette: reine Rechenfunktionen (ohne Spielzustand).
 // Abstand = Differenz der Strandnummern, rundum gezählt (42 zu 1 = 1).
 
 export function abstandRing(von, bis, ring) {
