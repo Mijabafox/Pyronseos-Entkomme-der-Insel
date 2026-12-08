@@ -304,7 +304,7 @@ test('Rauchbombe im Duell: die verlierende Person entscheidet, 0 Schaden, keine 
 
 const leerMachen = (s, key) => { const f = s.felder[key]; f.aufgedeckt = true; f.inhalt = 'leer'; f.tier = null; return f; };
 
-test('V13 Zugablauf: essen und bauen zwischen den Schritten, nach dem Abbau nur noch craften, dann Zugende', async () => {
+test('v6 S. 15, 18, 23: Zugablauf: essen und bauen zwischen den Schritten, Abbauen beendet den Zug sofort', async () => {
   const s = partie(await standardLaden(), { seed: 60, n: 2 });
   const p = bereit(s, 0);
   p.energie = 2; p.hand.nahrung = 1; Object.assign(p.hand, { blaetter: 4, holz: 2, stein: 1, abfall: 1 });
@@ -316,19 +316,13 @@ test('V13 Zugablauf: essen und bauen zwischen den Schritten, nach dem Abbau nur 
   assert.equal(p.energie, 4);
   ausfuehren(s, { typ: 'craften', rezept: 'seil' });
   assert.equal(s.zug.phase, 'bewegung', 'nach dem Bauen darf man weiterlaufen');
-  // Strandgut auf dem Nachbarfeld: hinlaufen, abbauen, danach nur craften (Feuer auf dem abgebauten Feld)
   const b = nachbar(s, a, (f) => f.kuestenNr !== null && f.key !== p.feld && f.key !== a);
   Object.assign(s.felder[b], { aufgedeckt: true, inhalt: 'strandgut', tier: null });
   ausfuehren(s, { typ: 'bewegen', feld: b });
   assert.equal(craftGrund(s, 'lagerfeuer') !== null, true, 'vor dem Abbau liegt noch ein Plättchen');
   ausfuehren(s, { typ: 'abbauen' });
-  assert.equal(s.zug.phase, 'aktion');
-  const typen = new Set(erlaubteAktionen(s).map((x) => x.typ));
-  assert.deepEqual([...typen].sort(), ['craften', 'zugBeenden'], 'nach dem Abbau nur Bau-Menü und Zug beenden');
-  ausfuehren(s, { typ: 'craften', rezept: 'lagerfeuer' });
-  assert.equal(s.felder[b].bau?.art, 'lagerfeuer', 'Feuer auf dem gerade abgebauten Feld');
-  ausfuehren(s, { typ: 'zugBeenden' });
-  assert.notEqual(s.aktiv, 0);
+  assert.notEqual(s.aktiv, 0, 'nach dem Abbau endet der Zug sofort, kein Bauen mehr');
+  assert.equal(s.felder[b].inhalt, 'leer');
 });
 
 test('V13 Bauen: Feuer und Shelter nur auf leeren Feldern, je 1 pro Feld, Lagerfeuer heilt nicht', async () => {
@@ -482,8 +476,9 @@ test('V13 Plündern im PvP: K.O.-Figur bleibt liegen, wer das Feld betritt, beko
   assert.notEqual(s.aktiv, 0, 'der Zug endet');
 });
 
-test('V13 Plündern im Team: nur gegnerische K.O.-Figuren, Teampartner nie; Koop nie', async () => {
+test('V13 Plündern im Team (nur mit Regler duelle.teamPluendern): nur gegnerische K.O.-Figuren, Teampartner nie; Koop nie', async () => {
   const cfg = await standardLaden();
+  cfg.duelle.teamPluendern = true; // v6: im Team aus, siehe v6.test.mjs
   const s = partie(cfg, { seed: 69, modus: 'team' });
   const p = bereit(s, 0);
   const partner = s.spieler[2], gegner = s.spieler[1];
@@ -566,7 +561,8 @@ test('V13 Test-Schalter: 4 Schalter, Standard = Regelstand, alle Varianten gült
     assert.ok(validieren(c, { modus: 'koop', spieler: 3 }).ok, x.id);
   }
   assert.deepEqual(cfg.figur.startfeld.felder['4'], [6, 17, 27, 38]);
-  assert.equal(cfg.crafting.lagerfeuerHerzen, 0);
+  assert.equal(cfg.crafting.lagerfeuerHerzen, 0, 'Bauen allein heilt nicht');
+  assert.equal(cfg.crafting.lagerfeuerHeilung.herzen, 2, 'v6: Betreten oder Stehenbleiben heilt');
   assert.equal(cfg.ausruestung.limitProTyp, true); assert.equal(cfg.ausruestung.offen, true);
   void flossKosten; void abstand; void MITTE; void entscheider;
 });

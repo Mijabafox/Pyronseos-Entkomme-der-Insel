@@ -1,4 +1,5 @@
-// Regel-Engine Pyronesos V13 (Regelstand 11.11.2026, Dokumentation V08 und Spielanleitung v5). Ohne Browserbezug, für Spiel und Simulation.
+// Regel-Engine Pyronesos online (Regelstand Spielanleitung v6, 20.11.2026; Basis: Prototyp V13). Ohne Browserbezug,
+// läuft gleich im Browser, auf dem Server (Vercel) und in den Tests.
 // API: neuePartie(cfg, optionen) · erlaubteAktionen(s) · istErlaubt(s, a) · ausfuehren(s, a)
 //      entscheider(s) · handelPruefen(s, angebot) · klonen(s)
 import { neueQuellen, mischen, ganz } from './rng.js';
@@ -127,6 +128,18 @@ export function neuePartie(cfg, opt = {}) {
   return s;
 }
 
+// v6 S. 11: Alle werfen W6, wer am höchsten wirft, wählt zuerst ein Startfeld, dann die anderen gegen den Uhrzeigersinn.
+// Diese Hilfe liefert Würfe und Reihenfolge, bevor die Partie gebaut wird. Danach neuePartie mit sitze[k].startfeld = Wahl
+// aufrufen: gleicher Seed und gleiche Sitze ergeben dieselben Würfe (die Würfe hängen nicht von der Wahl ab).
+export function startReihenfolge(cfg, opt = {}) {
+  const s = neuePartie(cfg, { ...opt, protokoll: false });
+  const n = s.spieler.length;
+  const wurf = s.start.wurf;
+  // Ab der Startperson gegen den Uhrzeigersinn (= Sitzreihenfolge) wählen die anderen.
+  const reihe = Array.from({ length: n }, (_, k) => (s.startSpieler + k) % n);
+  return { wurf, startSpieler: s.startSpieler, reihe, felder: [...(cfg.figur.startfeld.felder?.[String(n)] ?? [])] };
+}
+
 // Kurztext der Test-Schalter fürs Protokoll (Details in engine/schalter.js).
 function schalterText(cfg) {
   const t = cfg.match.tage, tb = cfg.fluchtwege.feuer.tabelle;
@@ -196,7 +209,7 @@ export function neuerZug(s) {
     schritte: 0, laeuferRest: c.charaktere.laeufer.aktiv ? c.charaktere.laeufer.zusatzfelder : 0, gratisSchritte: 0,
     kampfPlus: 0, abbauFaktor: 1, neuWurf: false, messerDuell: false, kampfSieg: false, nachAufdecken: 'bewegung',
     handel: 0, kampf: null, angriffe: 0, duellGemacht: false, beute: null, wahl: null, nachher: [], zugEndeNach: false,
-    getrunken: false, notFlossVersucht: false, rauch: null, letztesErgebnis: null, aufdeckenQuelle: null, abgebaut: false, radiusVorher: null,
+    getrunken: false, feuerGeheilt: 0, notFlossVersucht: false, rauch: null, letztesErgebnis: null, aufdeckenQuelle: null, abgebaut: false, radiusVorher: null,
   };
 }
 
@@ -235,6 +248,7 @@ function zugBeginnen(s) {
       s.zug.aufdeckenQuelle = tagesKarteDef(s).name;
     }
   }
+  lagerfeuerHeilen(s, s.aktiv, 'steht');
   // Startfeld mit Tier (nur wenn erlaubt): Kampf ohne Flucht.
   const f = feldVon(s, s.aktiv);
   if (f.tier && s.zug.phase !== 'weitsicht_waehlen') {
@@ -676,6 +690,8 @@ function angriffsZiele(s) {
 }
 function fernDuellZiele(s) {
   if (s.modus === 'koop' || !s.cfg.duelle.aktiv || !inZug(s) || s.zug.duellGemacht) return [];
+  // v6 S. 21: Das Fern-Duell kostet 1 Energie.
+  if (aktiv(s).energie < (s.cfg.duelle.fernEnergie ?? 0)) return [];
   return aktiv(s).karten.includes('duell') ? gegner(s) : [];
 }
 // V13: Handkarten, die blind gezogen werden können = Rohstoffe und Spezialkarten.
@@ -911,11 +927,28 @@ function bewegen(s, ziel) {
   log(s, `geht auf ${feldText(s, ziel)}${kosten > 0 ? `, −${kosten} Energie` : laeufer ? ' (Läufer: Zusatzfeld bei 0 Energie)' : ', gratis'}`);
   if (laeufer) zaehle(s, 'laeuferZusatzfeld');
   betreten(s, ziel, von, warVerdeckt);
+  if (s.zug.phase === 'bewegung' && p.feld === ziel) lagerfeuerHeilen(s, s.aktiv, 'betritt');
   // V13: Wer das Feld einer gegnerischen K.O.-Figur betritt, plündert sie (PvP und Team). Danach endet der Zug.
   if (s.zug.phase === 'bewegung' && imSpiel(p) && p.feld === ziel) {
     const opfer = s.spieler.flatMap((x, k) => (x.feld === ziel && pluenderbar(s, s.aktiv, k) ? [k] : []));
     if (opfer.length) { for (const k of opfer) pluendern(s, k); zugBeenden(s, false); }
   }
+}
+
+// v6 S. 14, 17, 24: Wer ein Lagerfeuer betritt oder darauf stehen bleibt, bekommt +2 Herzen.
+// Annahme (OFFENE_FRAGEN Nr. 1): beim Betreten und zu Beginn des eigenen Zuges, höchstens 1× pro Zug, Bauen allein heilt nicht.
+function lagerfeuerHeilen(s, i, wie) {
+  const h = s.cfg.crafting.lagerfeuerHeilung;
+  if (!h || !(h.herzen > 0)) return 0;
+  const p = s.spieler[i], f = feldVon(s, i);
+  if (!imSpiel(p) || !(f.bau?.art === 'lagerfeuer' && f.bau.brennt)) return 0;
+  if ((s.zug.feuerGeheilt ?? 0) >= (h.proZug ?? 1)) return 0;
+  if (p.herzen >= herzenMax(s, p)) return 0;
+  s.zug.feuerGeheilt = (s.zug.feuerGeheilt ?? 0) + 1;
+  const n = heilen(s, i, h.herzen);
+  zaehle(s, 'feuerGeheilt');
+  log(s, `${wie === 'betritt' ? 'betritt' : 'steht auf'} einem Lagerfeuer: +${n} Herz${n === 1 ? '' : 'en'}`, i);
+  return n;
 }
 
 // Plündern: ganzer Besitz (Rohstoffe, Spezialkarten, Werkzeuge, Waffen, Routenkarte) geht an die aktive Figur,
@@ -1018,7 +1051,9 @@ function abbauen(s) {
   s.zug.abbauFaktor = 1;
   s.zug.abgebaut = true;
   zaehle(s, 'abbau');
-  log(s, `baut ${name}${mitWerkzeug ? ` mit ${def.werkzeug === 'axt' ? 'Steinaxt' : 'Spitzhacke'}` : ''} ab: ${rohstoffText(erhalten)}${doppelt ? ' (Wetzstein: doppelt)' : ''}${zusatz}${fehlt.length ? ` – Vorrat leer: ${fehlt.join(', ')}` : ''}`);
+  log(s, `baut ${name}${mitWerkzeug ? ` mit ${def.werkzeug === 'axt' ? 'Steinaxt' : 'Spitzhacke'}` : ''} ab: ${rohstoffText(erhalten)}${doppelt ? ' (Schärfstein: doppelt)' : ''}${zusatz}${fehlt.length ? ` – Vorrat leer: ${fehlt.join(', ')}` : ''}${s.cfg.zug.abbauBeendetZug ? ' – der Zug endet' : ''}`);
+  // v6 S. 15, 18, 23: Abbauen ist immer das Letzte, danach endet der Zug sofort (kein Bauen mehr).
+  if (s.cfg.zug.abbauBeendetZug) zugBeenden(s, false);
 }
 
 // V13: Kompass bergen zählt wie Abbauen (Spitzhacke, 0 Energie). Sofort 1 Routenkarte verdeckt vor sich legen,
@@ -1419,6 +1454,7 @@ function angreifen(s, ziel) {
 
 function fernDuell(s, ziel) {
   karteAblegen(s, s.aktiv, 'duell');
+  if (s.cfg.duelle.fernEnergie) energieAendern(s, s.aktiv, -s.cfg.duelle.fernEnergie);
   s.zug.duellGemacht = true;
   s.statistik.duelle += 1;
   const v = s.spieler[ziel];

@@ -200,7 +200,7 @@ export function amBoden(s, i) {
   zaehle(s, 'amBoden');
   if (s.modus === 'pvp') return ausscheiden(s, i, 'hat keine Herzen mehr und scheidet aus – die Figur bleibt liegen und kann geplündert werden');
   s.spieler[i].liegt = true;
-  log(s, `ist K.O. – ${s.modus === 'team' ? 'nur der Teampartner kann mit einer Pflanzenbandage wiederbeleben, das andere Team kann die Figur plündern' : 'eine Mitspielerin oder ein Mitspieler kann mit einer Pflanzenbandage wiederbeleben'}`, i);
+  log(s, `ist K.O. – ${s.modus === 'team' ? `nur der Teampartner kann mit einer Bandage wiederbeleben${s.cfg.duelle?.teamPluendern ? ', das andere Team kann die Figur plündern' : ''}` : 'eine Mitspielerin oder ein Mitspieler kann mit einer Pflanzenbandage wiederbeleben'}`, i);
 }
 
 // V13: Ausgeschieden (PvP K.O.). Die Figur bleibt mit ihrem ganzen Besitz liegen, bis jemand ihr Feld betritt (Plündern).
@@ -217,7 +217,9 @@ export function pluenderbar(s, wer, ziel) {
   if (s.modus === 'koop' || wer === ziel || gleicheGruppe(s, wer, ziel)) return false;
   const p = s.spieler[ziel];
   if (p.vomBrett || p.geflohen) return false;
-  return s.modus === 'pvp' ? !!(p.ausgeschieden && p.pluenderbar) : !!p.liegt;
+  if (s.modus === 'pvp') return !!(p.ausgeschieden && p.pluenderbar);
+  // v6 S. 22: Im Team kann eine K.O.-Figur nicht ausgeraubt werden (Regler duelle.teamPluendern).
+  return !!s.cfg.duelle?.teamPluendern && !!p.liegt;
 }
 
 // ---- Felder ----

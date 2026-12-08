@@ -1,8 +1,8 @@
 {
   "meta": {
-    "name": "Standard V13",
-    "version": 13,
-    "beschreibung": "Pyronesos – Entkomme der Insel. Regelstand 11.11.2026 (Dokumentation V08, Spielanleitung v5)"
+    "name": "Pyronesos online",
+    "version": 14,
+    "beschreibung": "Pyronesos – Entkomme der Insel. Regelstand Spielanleitung v6 (20.11.2026), Engine auf Basis von Prototyp V13"
   },
   "match": {
     "modus": "koop",
@@ -157,11 +157,12 @@
       "maxKarten": 4
     },
     "kompassEnergie": 0,
-    "kompassBeendetZug": false,
+    "kompassBeendetZug": true,
     "energieProTag": 1,
     "rastenOhneAbbau": true,
     "spezialAusDerFerne": false,
-    "shelterZugende": true
+    "shelterZugende": true,
+    "abbauBeendetZug": true
   },
   "tiere": {
     "klein": {
@@ -262,6 +263,10 @@
           "abfall": 1
         }
       }
+    },
+    "lagerfeuerHeilung": {
+      "herzen": 2,
+      "proZug": 1
     }
   },
   "brett": {
@@ -398,7 +403,7 @@
   "duelle": {
     "aktiv": true,
     "radius": 2,
-    "energie": 1,
+    "energie": 0,
     "herzen": 1,
     "proZug": 1,
     "beute": {
@@ -407,7 +412,9 @@
     },
     "routeBeiAusscheiden": "bleibtBeiFigur",
     "fernKompass": false,
-    "zugende": true
+    "zugende": true,
+    "fernEnergie": 1,
+    "teamPluendern": false
   },
   "sichtbarkeit": {
     "koop": {
@@ -446,7 +453,7 @@
         "bild": "brennsprit",
         "art": "joker",
         "immerImStapel": true,
-        "text": "Einzigartig! Treibstoff für das Flugzeugwrack. Tauschbar und im Duell raubbar (blind gezogene Handkarte).",
+        "text": "Treibstoff fürs Flugzeugwrack. Einzigartig, kann getauscht oder im Duell erbeutet werden.",
         "flavor": "Ein verbeulter Kanister. Er riecht nach Hoffnung.",
         "ausspielen": [],
         "effekte": [
@@ -458,11 +465,11 @@
       "jagdmesser": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Messer",
+        "name": "Gezücktes Jagdmesser",
         "symbol": "🔪",
         "bild": "messer",
         "art": "joker",
-        "text": "Im Kampf oder Duell ausspielen: Die Begegnung ist sofort gewonnen, ohne Würfeln.",
+        "text": "Kampf oder Duell sofort gewonnen, ohne Würfeln.",
         "flavor": "Scharf genug für jedes Abendessen.",
         "reaktiv": "duellVerteidigung",
         "ausspielen": [
@@ -500,11 +507,11 @@
       "gluecksbringer": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Glück",
+        "name": "Glücksbringer",
         "symbol": "🍀",
         "bild": "glueck",
         "art": "joker",
-        "text": "Nach einem beliebigen eigenen Wurf ausspielen: nochmals werfen, das bessere Ergebnis zählt.",
+        "text": "Nach einem eigenen Wurf nochmals werfen, das Bessere zählt.",
         "flavor": "Vier Blätter, eine zweite Chance.",
         "ausspielen": [
           {
@@ -527,11 +534,11 @@
       "adrenalin": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Adrenalin",
+        "name": "Wilder Adrenalinstoss",
         "symbol": "⚡",
         "bild": "adrenalin",
         "art": "joker",
-        "text": "Wahl: bei Schaden ausweichen (0 Schaden) oder Sprint: sofort 3 Felder ohne Energie.",
+        "text": "0 Schaden bei einem Treffer oder sofort 3 Felder ohne Energie gehen.",
         "flavor": "Das Herz rast, die Beine laufen.",
         "ausspielen": [
           {
@@ -568,11 +575,11 @@
       "schaerfstein": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Wetzstein",
+        "name": "Schärfstein",
         "symbol": "🪨",
         "bild": "wetzstein",
         "art": "joker",
-        "text": "Vor der Aktion ansagen: +2 auf den nächsten Angriff oder beim nächsten Abbau die doppelte Rohstoffmenge.",
+        "text": "+2 auf den nächsten Angriff oder doppelter Ertrag beim nächsten Abbau.",
         "flavor": "Eine stumpfe Klinge ist nur ein Stock.",
         "ausspielen": [
           {
@@ -610,11 +617,11 @@
       "proviant": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Proviant",
+        "name": "Notfall-Proviant",
         "symbol": "🎒",
         "bild": "proviant",
         "art": "joker",
-        "text": "Jederzeit im Zug: +2 Herz oder +3 Energie.",
+        "text": "+2 Herzen oder +3 Energie.",
         "flavor": "Dosenpfirsiche. Ein Festmahl.",
         "ausspielen": [
           {
@@ -654,11 +661,11 @@
       "fernglas": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Fernglas",
+        "name": "Altes Fernglas",
         "symbol": "🔭",
         "bild": "fernglas",
         "art": "joker",
-        "text": "Vor dem Weitsicht-Wurf ansagen: Plättchen im Umkreis von 3 statt 2 Feldern aufdecken (nicht Vulkanfelsen).",
+        "text": "Weitsicht im Umkreis von 3 statt 2 Feldern.",
         "flavor": "Ein Glas ist gesprungen. Das andere reicht.",
         "ausspielen": [
           {
@@ -679,11 +686,11 @@
       "rauchbombe": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Rauch",
+        "name": "Rauchbombe",
         "symbol": "💨",
         "bild": "rauch",
         "art": "joker",
-        "text": "Bei Tierkampf oder Duell: 0 Schaden, du weichst auf ein nicht verdecktes Nachbarfeld nach Wahl aus (1 Energie, bei 0 Energie nicht einsetzbar). Danach geht dein Zug normal weiter.",
+        "text": "Bei einem Angriff (Tier oder Duell) 0 Schaden. Du weichst auf ein Nachbarfeld deiner Wahl aus, das nicht verdeckt ist. Kostet 1 Energie, danach spielst du normal weiter.",
         "flavor": "Puff – und weg.",
         "reaktiv": "niederlage",
         "ausspielen": [],
@@ -697,7 +704,7 @@
       "duell": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Duell",
+        "name": "Duell-Herausforderung",
         "symbol": "⚔️",
         "bild": "duell",
         "art": "joker",
@@ -705,7 +712,7 @@
           "team",
           "pvp"
         ],
-        "text": "Fern-Duell: beliebige Person auf Distanz, reines W6 ohne Boni. Verlierer −1 Herz, Sieger zieht nur 1 Handkarte blind (Routenkarte nicht raubbar). Danach endet dein Zug. Nur Team/PvP – im Koop ablegen und neu ziehen.",
+        "text": "Fern-Duell gegen eine beliebige Person (nur Team und PvP). Kostet 1 Energie. Beide werfen nur den W6, ohne Boni. Wer gewinnt, zieht 1 Handkarte blind. Danach endet dein Zug.",
         "flavor": "Showdown am Strand.",
         "ausspielen": [],
         "effekte": [
@@ -717,11 +724,11 @@
       "schlange": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Schlange",
+        "name": "Schlange unter dem Stein",
         "symbol": "🐍",
         "bild": "schlange",
         "art": "gefahr",
-        "text": "Sofort −2 Herz, mit Waffe nur −1.",
+        "text": "Sofort −2 Herzen, mit Waffe nur −1.",
         "flavor": "Es raschelt. Zu spät.",
         "effekte": [
           {
@@ -743,11 +750,11 @@
       "fallgrube": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Fallgrube",
+        "name": "Tiefe Fallgrube",
         "symbol": "🕳️",
         "bild": "fallgrube",
         "art": "gefahr",
-        "text": "Sofort −1 Herz, der Zug endet.",
+        "text": "Sofort −1 Herz, dein Zug endet.",
         "flavor": "Der Boden war nur Laub.",
         "effekte": [
           {
@@ -762,11 +769,11 @@
       "wespennest": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Wespen",
+        "name": "Aufgeschrecktes Wespennest",
         "symbol": "🐝",
         "bild": "wespen",
         "art": "gefahr",
-        "text": "−1 Herz, panische Flucht kostet 2 Energie.",
+        "text": "−1 Herz und −2 Energie.",
         "flavor": "Summen. Dann Rennen.",
         "effekte": [
           {
@@ -782,11 +789,11 @@
       "giftbeere": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Giftbeere",
+        "name": "Magenkrämpfe (Giftbeere)",
         "symbol": "🫐",
         "bild": "giftbeere",
         "art": "gefahr",
-        "text": "Plötzliche Schwäche: sofort −3 Energie.",
+        "text": "Sofort −3 Energie.",
         "flavor": "Sie sah so süss aus.",
         "effekte": [
           {
@@ -802,7 +809,7 @@
         "symbol": "🪨",
         "bild": "felsrutsch",
         "art": "gefahr",
-        "text": "1 Werkzeug- oder Waffenkarte abwerfen (zerstört) oder 2 Herz Schaden.",
+        "text": "1 Werkzeug oder Waffe abwerfen oder −2 Herzen.",
         "flavor": "Der Hang gibt nach.",
         "effekte": [
           {
@@ -860,11 +867,11 @@
       "hinterhalt": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Hinterhalt",
+        "name": "Hinterhalt aus dem Dickicht",
         "symbol": "🐾",
         "bild": "hinterhalt",
         "art": "gefahr",
-        "text": "Sofort 1 Tier ziehen und kämpfen. Sieg = Nahrung, Niederlage = Schaden und Zugende. Keine Flucht.",
+        "text": "Sofort 1 Tier ziehen und kämpfen. Keine Flucht möglich.",
         "flavor": "Augen im Dickicht.",
         "effekte": [
           {
@@ -876,11 +883,11 @@
       "heilkraeuter": {
         "aktiv": true,
         "anzahl": 3,
-        "name": "Kräuter",
+        "name": "Heilsamer Kräuterfund",
         "symbol": "🌱",
         "bild": "kraeuter",
         "art": "gluecksfund",
-        "text": "Du behandelst deine Schürfwunden: sofort +2 Herz.",
+        "text": "Sofort +2 Herzen.",
         "flavor": "Bitter, aber es hilft.",
         "effekte": [
           {
@@ -892,11 +899,11 @@
       "aussichtsfelsen": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Aussicht",
+        "name": "Alter Aussichtsfelsen",
         "symbol": "🏔️",
         "bild": "aussicht",
         "art": "gluecksfund",
-        "text": "Rundumblick: sofort 3 beliebige verdeckte Plättchen auf der ganzen Insel aufdecken (nicht Vulkanfelsen).",
+        "text": "Sofort 3 beliebige verdeckte Plättchen aufdecken (keine Vulkanfelsen).",
         "flavor": "Von hier oben sieht man alles.",
         "effekte": [
           {
@@ -909,11 +916,11 @@
       "wrackfass": {
         "aktiv": true,
         "anzahl": 2,
-        "name": "Treibfass",
+        "name": "Gestrandetes Wrack-Fass",
         "symbol": "🛢️",
         "bild": "treibfass",
         "art": "gluecksfund",
-        "text": "Fass knacken und W6 werfen: 1–2 = 1 Nahrung + 1 Seil, 3–4 = 2 Abfall, 5–6 = 1 Nahrung, 1 Abfall und 1 Seil.",
+        "text": "W6: 1–2 = 1 Nahrung + 1 Seil · 3–4 = 2 Abfall · 5–6 = 1 Nahrung, 1 Abfall, 1 Seil.",
         "flavor": "Angespült und noch verschlossen.",
         "effekte": [
           {
@@ -984,11 +991,11 @@
       "effekte": []
     },
     "lava": {
-      "name": "Ausbruch",
+      "name": "Lava",
       "symbol": "🌋",
       "bild": "ausbruch",
       "art": "schlecht",
-      "text": "Ende: Alle auf der Insel verlieren.",
+      "text": "Der Vulkan bricht aus. Alle, die noch auf der Insel sind, verlieren.",
       "flavor": "Der Himmel wird rot.",
       "effekte": []
     },
@@ -1000,7 +1007,7 @@
         "symbol": "🫨",
         "bild": "erdbeben",
         "art": "schlecht",
-        "text": "Wer im Gebirge steht (Stein- oder Vulkanplättchen), wirft W6: 1–4 = −1 Herz, 5–6 = sicher gehalten.",
+        "text": "Wer auf einem Stein- oder Vulkanplättchen oder auf dem Vulkan steht, wirft W6: bei 1–4 −1 Herz.",
         "flavor": "Die Insel zittert.",
         "effekte": [
           {
@@ -1048,7 +1055,7 @@
         "symbol": "🌋",
         "bild": "giftwolke",
         "art": "schlecht",
-        "text": "Schwefeldämpfe: Alle werfen W6. Bei 1–4 −1 Herz, bei 5–6 geschützt. Wer im Shelter ist, ist sicher.",
+        "text": "Alle werfen W6: bei 1–4 −1 Herz. Wer im Shelter ist, ist sicher.",
         "flavor": "Asche regnet vom Himmel.",
         "effekte": [
           {
@@ -1077,7 +1084,7 @@
         "symbol": "☀️",
         "bild": "hitze",
         "art": "schlecht",
-        "text": "Alle geben 2 Energie oder 1 Nahrung ab. Wer beides nicht kann, verliert 1 Herz.",
+        "text": "Alle geben 2 Energie oder 1 Nahrung ab, sonst −1 Herz.",
         "flavor": "Die Luft flimmert.",
         "effekte": [
           {
@@ -1110,7 +1117,7 @@
         "symbol": "🌪️",
         "bild": "tornado",
         "art": "schlecht",
-        "text": "Alle verlieren 1 leichten Rohstoff (1 Blatt oder 1 Abfall wird weggeweht).",
+        "text": "Alle verlieren 1 Blatt oder 1 Abfall.",
         "flavor": "Was nicht festgebunden ist, fliegt.",
         "effekte": [
           {
@@ -1139,7 +1146,7 @@
         "symbol": "🦅",
         "bild": "greifvogel",
         "art": "schlecht",
-        "text": "Alle verlieren 1 Nahrung. Wer keine hat, erleidet 1 Herz Schaden.",
+        "text": "Alle verlieren 1 Nahrung, sonst −1 Herz.",
         "flavor": "Ein Schatten stürzt herab.",
         "effekte": [
           {
@@ -1168,7 +1175,7 @@
         "symbol": "🌫️",
         "bild": "nebel",
         "art": "schlecht",
-        "text": "Bis zum Ende der Runde keine Weitsicht. Jeder Schritt kostet +1 Energie.",
+        "text": "Heute gibt es keine Weitsicht und jeder Schritt kostet 1 Energie mehr.",
         "flavor": "Man sieht die eigene Hand kaum.",
         "effekte": [
           {
@@ -1188,7 +1195,7 @@
         "symbol": "🦗",
         "bild": "schrecken",
         "art": "schlecht",
-        "text": "Alle werfen 1 Blatt ab oder geben 1 Nahrung ab. Wer beides nicht hat, verliert 1 Herz.",
+        "text": "Alle geben 1 Blatt oder 1 Nahrung ab, sonst −1 Herz.",
         "flavor": "Ein Rauschen wie Regen.",
         "effekte": [
           {
@@ -1222,7 +1229,7 @@
         "symbol": "🏜️",
         "bild": "duerre",
         "art": "schlecht",
-        "text": "Alle Wasserquellen sind diese Runde ausgetrocknet und geben keine Energie.",
+        "text": "Heute geben Teiche und Quellen keine Energie.",
         "flavor": "Die Quellen sind versiegt.",
         "effekte": [
           {
@@ -1237,7 +1244,7 @@
         "symbol": "🌊",
         "bild": "treibgut",
         "art": "gut",
-        "text": "Wer auf einem Strandfeld steht, erhält sofort 1 Abfall.",
+        "text": "Wer auf einem Strandfeld steht, bekommt 1 Abfall.",
         "flavor": "Das Meer bringt Geschenke.",
         "effekte": [
           {
@@ -1260,7 +1267,7 @@
         "symbol": "🦟",
         "bild": "muecken",
         "art": "schlecht",
-        "text": "Wer nicht bei einem Lagerfeuer steht (Feuerfeld oder Nachbarfeld), verliert 1 Energie.",
+        "text": "Wer nicht bei einem Lagerfeuer steht, verliert 1 Energie.",
         "flavor": "Nur Rauch hält sie fern.",
         "effekte": [
           {
@@ -1282,7 +1289,7 @@
         "symbol": "🦌",
         "bild": "wild",
         "art": "neutral",
-        "text": "Die Tiere werden unruhig: Wer im Wald steht, muss sofort 1 Feld ausweichen.",
+        "text": "Wer im Wald (dunkelgrünes Feld) steht, muss sofort 1 Feld ausweichen.",
         "flavor": "Eine Herde bricht durchs Unterholz.",
         "effekte": [
           {
@@ -1303,7 +1310,7 @@
         "symbol": "⛰️",
         "bild": "erdrutsch",
         "art": "schlecht",
-        "text": "Heute kostet jeder Schritt ins Gebirge 2 statt 1 Energie.",
+        "text": "Heute kostet jeder Schritt auf ein Stein- oder Vulkanplättchen oder den Vulkan 2 Energie.",
         "flavor": "Loses Geröll überall.",
         "effekte": [
           {
@@ -1323,7 +1330,7 @@
         "symbol": "🐚",
         "bild": "brise",
         "art": "gut",
-        "text": "Schritte kosten normal, aber Rasten gibt +3 statt +2 Energie.",
+        "text": "Rasten gibt heute +3 statt +2 Energie.",
         "flavor": "Kühle Luft, ruhiger Schlaf.",
         "effekte": [
           {
@@ -1339,7 +1346,7 @@
         "symbol": "🥶",
         "bild": "frost",
         "art": "schlecht",
-        "text": "Wer weder bei einem Lagerfeuer noch in einem Shelter steht, verliert 1 Herz.",
+        "text": "Wer weder bei einem Lagerfeuer noch im Shelter steht, verliert 1 Herz.",
         "flavor": "Die Nacht beisst.",
         "effekte": [
           {
@@ -1362,7 +1369,7 @@
         "symbol": "🌾",
         "bild": "wind",
         "art": "gut",
-        "text": "Auf den Wiesen blühen essbare Pflanzen: Wer auf einer Wiese steht, nimmt sofort 1 Nahrung.",
+        "text": "Wer auf einer Wiese (hellgrünes Feld) steht, bekommt 1 Nahrung.",
         "flavor": "Überall reifen Beeren.",
         "effekte": [
           {
@@ -1385,7 +1392,7 @@
         "symbol": "🌊",
         "bild": "sturm",
         "art": "schlecht",
-        "text": "Hohe Wellen: An diesem Tag ist keine Flucht per Floss möglich.",
+        "text": "Heute ist keine Flucht mit dem Floss möglich.",
         "flavor": "Meterhohe Wellen.",
         "effekte": [
           {
@@ -1400,7 +1407,7 @@
         "symbol": "🌕",
         "bild": "vollmond",
         "art": "gut",
-        "text": "Gute Orientierung: Alle decken sofort 1 verdecktes Feld im Umkreis von 3 Feldern auf (nicht Vulkanfelsen).",
+        "text": "Alle decken 1 verdecktes Feld im Umkreis von 3 Feldern auf (keine Vulkanfelsen).",
         "flavor": "Man sieht bis zum Horizont.",
         "effekte": [
           {
@@ -1419,7 +1426,7 @@
         "symbol": "🐺",
         "bild": "wildnis",
         "art": "schlecht",
-        "text": "Raubtiere wittern Beute: Im Tierkampf haben alle Tiere heute +1.",
+        "text": "Im Tierkampf haben alle Tiere heute +1.",
         "flavor": "Etwas hat die Tiere gereizt.",
         "effekte": [
           {
