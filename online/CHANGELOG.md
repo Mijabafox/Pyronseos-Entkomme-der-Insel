@@ -38,3 +38,10 @@
 - Start-Rückfrage im Warteraum als eigener Dialog statt Browser-Fenster
 - Brett bleibt beim Verschieben im Bild, Zentrieren auf die eigene Figur korrigiert
 - README, Architektur und offene Fragen nachgeführt
+
+## Look wie V13 · 09.12.2026
+
+- Spieltisch neu mit der Oberfläche von Prototyp V13: Brett in der Mitte, Rohstoffkarten-Vorrat, Tageskarte, Spezial-Ablage, Tier-Zugbeutel und Würfelschale links, Spielerablagen mit Spielerkarte, Werkzeugen, Rohstoff- und Spezialkarten, Floss-Tableau und Signalfeuer-Kette rechts, Protokoll, Zoomleiste und Übersicht
+- Neue Tages- und Spezialkarten erscheinen gross in der Tischmitte
+- Warteraum und Startaufstellung als Karte über dem Brett
+- Am Handy: Brett bildschirmfüllend, Zoomen mit zwei Fingern, Knopf «Meine Ablage»

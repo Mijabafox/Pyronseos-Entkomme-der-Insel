@@ -34,7 +34,12 @@ export async function geraetVon(req) {
 
 export function supabaseSpeicher() {
   const db = adminClient();
-  const pruefen = (r) => { if (r.error) throw new Error(`Datenbank: ${r.error.message}`); return r; };
+  const pruefen = (r) => {
+    if (!r.error) return r;
+    // 42501 = keine Rechte: rechte.sql wurde noch nicht ausgeführt.
+    if (r.error.code === '42501') throw new Error('Datenbank: keine Zugriffsrechte. Bitte supabase/rechte.sql im SQL Editor von Supabase ausführen.');
+    throw new Error(`Datenbank: ${r.error.message}`);
+  };
   const sitzeAbgleichen = async (raum) => {
     pruefen(await db.from('sitze').upsert(raum.sitze.map((x, k) => ({ raum: raum.code, platz: k, name: x.name || '', geraet: x.geraet, ki: x.ki }))));
   };

@@ -2,7 +2,7 @@
 import './style.css';
 import cfg from '../config/config.json';
 import { $, $$, esc, speicher, meldung } from './dom.js';
-import { spielAnzeigen } from './spiel.js';
+import { spielAnzeigen } from './partie.js';
 import { lokaleVerbindung, lokalGespeichert, lokalLoeschen } from './lokal.js';
 import { onlineVerbindung, raumErstellen, raumBeitreten, onlineGespeichert, onlineVergessen } from './online.js';
 import { MODUS_NAME } from '../engine/kern.js';

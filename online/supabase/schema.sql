@@ -92,6 +92,16 @@ create policy "Eigene Sicht lesen" on public.sichten
   using (geraet = auth.uid());
 
 -- ---------------------------------------------------------------------------
+-- Zugriffsrechte (seit Mai 2026 nötig, Supabase gibt sie neuen Tabellen nicht mehr automatisch)
+-- Gleicher Inhalt wie rechte.sql.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.raeume, public.sitze, public.partien, public.sichten to service_role;
+grant usage on schema public to authenticated;
+grant select on public.raeume, public.sitze, public.sichten to authenticated;
+grant execute on function public.ist_mitglied(text) to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Realtime: Änderungen an diesen Tabellen sofort an die Geräte melden.
 -- Supabase hält sich dabei an die Leseregeln oben.
 -- ---------------------------------------------------------------------------

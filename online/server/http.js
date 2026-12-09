@@ -1,12 +1,19 @@
 // Gemeinsame Hilfen für die Serverfunktionen in api/ (Vercel, Node).
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { geraetVon, supabaseSpeicher } from './speicher-supabase.js';
 
 let cfgCache = null;
 // Konfiguration aus config/config.json (in vercel.json per includeFiles mitgeliefert)
 export function konfig() {
-  if (!cfgCache) cfgCache = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'config', 'config.json'), 'utf8'));
+  if (!cfgCache) {
+    // Auf Vercel liegt config/ je nach Einstellung neben dem Arbeitsverzeichnis oder neben diesem Ordner.
+    const orte = [path.join(process.cwd(), 'config', 'config.json'), fileURLToPath(new URL('../config/config.json', import.meta.url)), path.join(process.cwd(), 'online', 'config', 'config.json')];
+    const ort = orte.find((o) => fs.existsSync(o));
+    if (!ort) throw Object.assign(new Error('Spielkonfiguration (config.json) nicht gefunden.'), { status: 500 });
+    cfgCache = JSON.parse(fs.readFileSync(ort, 'utf8'));
+  }
   return cfgCache;
 }
 
@@ -38,7 +45,9 @@ export function funktion(methode, arbeit) {
     } catch (e) {
       const status = e.status ?? 500;
       if (status >= 500) console.error(e);
-      antworten(res, status, { fehler: status >= 500 && !e.status ? 'Unerwarteter Serverfehler.' : e.message });
+      // Datenbank-Fehler im Klartext zeigen (enthalten keine Schlüssel), alles andere bleibt allgemein.
+      const text = e.status || String(e.message).startsWith('Datenbank:') ? e.message : 'Unerwarteter Serverfehler.';
+      antworten(res, status, { fehler: text });
     }
   };
 }
