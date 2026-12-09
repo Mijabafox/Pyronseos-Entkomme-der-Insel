@@ -97,12 +97,12 @@ export async function onlineVerbindung(code, { verlassen }) {
     async teilen() {
       const text = `Spiel mit mir Pyronesos! Raumcode ${code}`;
       if (navigator.share) { try { await navigator.share({ title: 'Pyronesos', text, url: link }); return; } catch { /* abgebrochen */ } }
-      try { await navigator.clipboard.writeText(link); meldung('Einladungslink kopiert.'); } catch { dialog(`<h2>Einladen</h2><p>Code: <b>${esc(code)}</b></p><p><input readonly value="${esc(link)}" style="width:100%"></p><div class="knopfreihe"><button class="haupt" data-zu>OK</button></div>`); }
+      try { await navigator.clipboard.writeText(link); meldung('Einladungslink kopiert.'); } catch { dialog(`<h2>Einladen</h2><p>Code: <b>${esc(code)}</b></p><p><input readonly value="${esc(link)}" style="width:100%"></p><div class="dialog-knoepfe"><button class="haupt" data-zu>OK</button></div>`); }
     },
     async geraetWechsel() {
       const r = await api(`schluessel?raum=${encodeURIComponent(code)}`);
       const url = `${location.origin}${location.pathname}?raum=${encodeURIComponent(code)}&platz=${r.platz}&schluessel=${encodeURIComponent(r.schluessel)}`;
-      const d = dialog(`<h2>Auf anderem Gerät weiterspielen</h2><p>Öffne diesen Link auf dem neuen Gerät. Er gilt nur für deinen Platz. Teile ihn mit niemandem sonst.</p><p><input readonly id="g-link" value="${esc(url)}" style="width:100%"></p><div class="knopfreihe"><button id="g-kopieren">Kopieren</button><button class="haupt" data-zu>OK</button></div>`);
+      const d = dialog(`<h2>Auf anderem Gerät weiterspielen</h2><p>Öffne diesen Link auf dem neuen Gerät. Er gilt nur für deinen Platz. Teile ihn mit niemandem sonst.</p><p><input readonly id="g-link" value="${esc(url)}" style="width:100%"></p><div class="dialog-knoepfe"><button id="g-kopieren">Kopieren</button><button class="haupt" data-zu>OK</button></div>`);
       $('#g-kopieren', d).addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); meldung('Link kopiert.'); } catch { $('#g-link', d).select(); } });
     },
     verlassen() {
