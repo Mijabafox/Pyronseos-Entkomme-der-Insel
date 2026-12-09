@@ -1,0 +1,17 @@
+{
+  "name": "Pyronesos – Entkomme der Insel",
+  "short_name": "Pyronesos",
+  "description": "Das Survival-Brettspiel online auf mehreren Geräten.",
+  "lang": "de-CH",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efe8da",
+  "theme_color": "#2e4a56",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

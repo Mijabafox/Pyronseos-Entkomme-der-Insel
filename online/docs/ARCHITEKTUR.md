@@ -58,33 +58,48 @@ Geschrieben wird nur über die Serverfunktionen (mit dem geheimen Service-Schlü
 
 | Funktion | Zweck |
 |---|---|
-| `POST /api/raum` | Raum erstellen |
-| `POST /api/beitreten` | Platz im Raum übernehmen |
-| `POST /api/starten` | Partie starten (nur wer den Raum erstellt hat) |
-| `POST /api/zug` | Zug prüfen, ausführen, KI-Züge anhängen, Sichten speichern |
-| `POST /api/uebernehmen` | Platz auf ein anderes Gerät holen (geheimer Link) |
+| `GET /api/konfig` | öffentliche Supabase-Adresse und öffentlicher Schlüssel (nie der geheime) |
+| `POST /api/raum` | Raum erstellen, Antwort: Code |
+| `POST /api/beitreten` | Platz im Raum übernehmen (auch per geheimem Link-Schlüssel) |
+| `GET /api/zustand` | aktuelles Paket für das eigene Gerät |
+| `POST /api/zug` | `starten` (nur wer den Raum erstellt hat) oder einen Zug prüfen und ausführen, KI-Züge anhängen, Sichten speichern |
+| `GET /api/schluessel` | geheimer Link-Schlüssel für den eigenen Platz (Gerätewechsel) |
+
+Die eigentliche Logik steckt in `server/logik.js`, die Dateien in `api/` sind nur dünne Hüllen. Den Speicher gibt es zweimal mit derselben Schnittstelle: `server/speicher-supabase.js` für Vercel und `server/speicher-test.js` (im Arbeitsspeicher) für Tests und den Testserver.
+
+## Spieltisch (`engine/tisch.js`)
+
+Der Tisch ist der Schiedsrichter über der Engine, gleich für lokales Spiel und Server: Startwurf und Startfeld-Wahl, wer gerade entscheiden darf, Handelsangebote zwischen Personen, KI-Züge. `paket(platz)` liefert genau das, was ein Gerät sehen darf: die eigene Sicht ohne Seed, die erlaubten Aktionen und ein bereinigtes Protokoll. Der Zustand lässt sich als JSON speichern und wieder laden.
+
+## Testserver ohne Supabase
+
+`npm run testserver` startet einen kleinen Server (Port 8080), der die gebaute Seite und alle Serverfunktionen im Arbeitsspeicher bereitstellt. Damit lässt sich die Online-Version im eigenen WLAN mit mehreren Handys testen, ohne Vercel und Supabase. Die Geräte fragen dort alle 1,5 Sekunden nach dem neuen Stand statt über Realtime.
 
 ## Ordnerstruktur
 
 ```
 online/
-├─ engine/           Regel-Engine (aus v13 übernommen, an v6 angepasst)
-│  ├─ config.json    alle Werte aus Spielanleitung v6
-│  └─ bots/          KI-Mitspieler aus V13
-├─ test/             ein Test pro Regel (node --test)
+├─ engine/           Regel-Engine (aus V13, an v6 angepasst) und Spieltisch
+├─ bots/             KI-Mitspieler aus V13
+├─ config/           config.json mit allen Werten aus Spielanleitung v6
+├─ sim/              Simulation vieler KI-Partien (Balancing)
+├─ test/             Tests (node --test)
 ├─ src/              Oberfläche: Brett, Karten, Handy-Bedienung
-├─ public/           Bilder (Plättchen, Karten, Figuren) aus v13
+├─ public/           Bilder, Icons, Manifest, Service Worker
 ├─ api/              Serverfunktionen für Vercel
+├─ server/           Serverlogik, Speicher, Testserver
 ├─ supabase/         schema.sql für die Datenbank
 ├─ docs/             Regelspezifikation, offene Fragen, diese Datei
-├─ package.json
+├─ index.html        Spiel
+├─ anleitung.html    Kurzregeln
+├─ vercel.json
 └─ vite.config.js
 ```
 
 ## Technik
 
 - **Sprache:** JavaScript (ES-Module) mit JSDoc-Kommentaren. Die V13-Engine ist getestet und deterministisch, ein Neuschreiben in TypeScript brächte für die VA keinen Mehrwert und kostet Zeit.
-- **Oberfläche:** Vite als Werkzeug zum Bauen, SVG für das Brett, ohne grosses Framework. Hochformat auf dem Handy zuerst, Zoomen und Verschieben mit zwei Fingern. Look wie ein echtes Brettspiel: hell, matt, Karton und Holz, Farben und Schriften von pyronesos.com.
+- **Oberfläche:** Vite als Werkzeug zum Bauen, SVG für das Brett, ohne grosses Framework. Hochformat auf dem Handy zuerst, Zoomen und Verschieben mit zwei Fingern. Look wie ein echtes Brettspiel: hell, matt, Karton und Holz, Farben aus V13 (die Gestaltung von pyronesos.com liess sich von hier aus nicht auslesen).
 - **PWA:** Die Seite lässt sich auf dem Handy wie eine App auf den Startbildschirm legen. Das lokale Spiel funktioniert auch offline.
 - **Tests:** `node --test`, ohne zusätzliche Abhängigkeiten.
 - **Schlüssel:** Die Vercel-Supabase-Integration legt die Umgebungsvariablen automatisch an. Im Repo liegt kein Schlüssel. `.env` steht in `.gitignore`.
@@ -105,4 +120,4 @@ online/
 | 4 | Online: Räume, Serverfunktionen, Realtime, Wiederverbinden | Partie über mehrere Geräte |
 | 5 | Feinschliff nach Testspielen | Version für Playtests und VA |
 
-Nach jeder Phase wird ein Pull Request geöffnet und erst nach OK weitergemacht.
+Alle Phasen liegen im selben Pull Request (OK für alle Phasen am 08.12.2026).

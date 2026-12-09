@@ -1,0 +1,183 @@
+/* Pyronesos online – Look wie ein echtes Brettspiel: hell, matt, Karton und Holz, keine Leuchtfarben.
+   Farben aus den Prototypen V10–V13. Zuerst fürs Handy im Hochformat, ab 900 px Breite mit Seitenleiste. */
+:root {
+  color-scheme: light;
+  --tisch: #efe8da;        /* Holztisch, hell */
+  --karton: #fbf8f1;       /* Spielkarton */
+  --rand: #dcd3c1;
+  --text: #2b2b2b;
+  --leise: #6e6a62;
+  --primaer: #2e4a56;      /* Petrol wie auf den Karten */
+  --primaer-hover: #253d47;
+  --gut: #4e8a4a;
+  --schlecht: #b0473a;
+  --warm: #b8862e;
+  --herz: #b0473a;
+  --energie: #c99a2e;
+  --schatten: 0 1px 2px rgba(60, 48, 30, 0.12), 0 3px 8px rgba(60, 48, 30, 0.08);
+  --radius: 10px;
+  --schrift: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --titelschrift: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--schrift); font-size: 15px; line-height: 1.4; color: var(--text);
+  background: var(--tisch) radial-gradient(circle at 30% 20%, #f6f1e6 0, transparent 60%);
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+}
+#app { height: 100%; }
+h1, h2, h3 { font-family: var(--titelschrift); font-weight: 700; margin: 0.4em 0; }
+h2 { font-size: 19px; } h3 { font-size: 16px; }
+[hidden] { display: none !important; }
+.leise { color: var(--leise); }
+.klein { font-size: 12px; }
+a { color: var(--primaer); }
+
+button, .knopf, select, input { font: inherit; color: var(--text); }
+button, .knopf {
+  cursor: pointer; background: var(--karton); border: 1px solid #cfc5b1; border-radius: 8px;
+  padding: 9px 14px; min-height: 44px; box-shadow: 0 1px 0 rgba(60, 48, 30, 0.12); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+}
+button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.haupt { background: var(--primaer); border-color: var(--primaer); color: #fff; font-weight: 600; }
+button.haupt:hover:not(:disabled) { background: var(--primaer-hover); }
+button.gross { font-size: 17px; padding: 12px 18px; width: 100%; }
+button.ende { border-style: dashed; }
+input, select { background: #fff; border: 1px solid #cfc5b1; border-radius: 8px; padding: 9px 10px; min-height: 44px; }
+.zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.zeile input { flex: 1; min-width: 0; }
+.punkt { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--farbe, #999); margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0, 0, 0, 0.25); }
+
+/* ---------- Startbildschirm ---------- */
+.start { max-width: 520px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+.titel { display: flex; align-items: center; gap: 14px; }
+.titel h1 { font-size: 34px; margin: 0; letter-spacing: 0.5px; }
+.titel p { margin: 0; font-family: var(--titelschrift); font-style: italic; color: var(--leise); }
+.titel.klein h1 { font-size: 21px; }
+.titel img { border-radius: 16px; box-shadow: var(--schatten); }
+.einleitung { margin: 0; }
+.feld { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.karte-box { background: var(--karton); border: 1px solid var(--rand); border-radius: var(--radius); padding: 12px 14px 14px; box-shadow: var(--schatten); display: flex; flex-direction: column; gap: 10px; }
+.karte-box h2 { margin: 0; }
+.wahl-liste { display: flex; flex-direction: column; gap: 6px; }
+.wahl-liste label { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 8px; border: 1px solid var(--rand); border-radius: 8px; background: #fff; }
+.wahl-liste label .leise { grid-column: 2; font-size: 13px; }
+.wahl-liste input { margin: 3px 0 0; width: 18px; height: 18px; min-height: 0; }
+.platz { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.platz input { flex: 1; min-width: 0; }
+.platz .nr { width: 26px; height: 26px; border-radius: 50%; background: var(--primaer); color: #fff; display: grid; place-items: center; font-size: 13px; flex: none; }
+.fuss { text-align: center; font-size: 13px; }
+.laden { display: grid; place-items: center; height: 100%; font-family: var(--titelschrift); font-size: 20px; color: var(--leise); }
+
+/* ---------- Spielansicht (Handy hochkant) ---------- */
+.spiel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100dvh; height: 100vh; height: 100dvh; }
+.kopf { display: flex; align-items: center; gap: 8px; padding: max(6px, env(safe-area-inset-top)) 8px 6px; background: var(--karton); border-bottom: 1px solid var(--rand); box-shadow: var(--schatten); z-index: 2; }
+.kopf-mitte { flex: 1; min-width: 0; line-height: 1.2; }
+#kopf-tag { font-family: var(--titelschrift); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kopf-wer { font-size: 13px; }
+.knopf-icon { min-width: 44px; padding: 6px; font-size: 20px; }
+.tageskarte-knopf { flex-direction: column; gap: 0; padding: 4px 10px; line-height: 1.15; max-width: 42vw; }
+.tageskarte-knopf:empty { display: none; }
+.tageskarte-knopf b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tageskarte-knopf .klein { color: var(--leise); }
+
+.buehne { position: relative; overflow: hidden; touch-action: none; background: #a8cfe0; cursor: grab; }
+.brett-inhalt { position: absolute; inset: 0; transform-origin: 0 0; display: grid; place-items: center; }
+.brett-inhalt svg.brett { width: min(100%, 100vh); height: auto; max-height: 100%; aspect-ratio: 1; }
+.brett-vorschau { width: min(100%, 100vh); max-height: 100%; aspect-ratio: 1; object-fit: contain; }
+.zoom-knoepfe { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+.zoom-knoepfe button { width: 44px; height: 44px; padding: 0; font-size: 20px; background: rgba(251, 248, 241, 0.92); }
+.wurf { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 8px; background: rgba(251, 248, 241, 0.95); border: 1px solid var(--rand); border-radius: 10px; padding: 6px 10px 6px 6px; box-shadow: var(--schatten); font-size: 13px; max-width: calc(100% - 70px); }
+.wurf .wuerfel { width: 34px; height: 34px; border-radius: 7px; background: #fff; border: 2px solid var(--text); display: grid; place-items: center; font-weight: 800; font-size: 19px; flex: none; }
+.wurf.neu .wuerfel { animation: rollen 0.5s ease-out; }
+@keyframes rollen { from { transform: rotate(-200deg) scale(0.6); } to { transform: none; } }
+
+/* Brett-SVG (Klassen aus brett.js) */
+.feld .flaeche { fill: transparent; stroke: none; }
+.feld.ziel .flaeche { fill: rgba(255, 255, 255, 0.28); }
+.ziel-rand { fill: none; stroke: #fff; stroke-width: 2.6; stroke-dasharray: 5 3; pointer-events: none; animation: pulsieren 1.2s ease-in-out infinite alternate; }
+@keyframes pulsieren { from { stroke-opacity: 0.55; } to { stroke-opacity: 1; } }
+.hervor-rand { fill: none; stroke: var(--warm); stroke-width: 3; pointer-events: none; }
+.figur circle { stroke: #fff; stroke-width: 2; }
+.figur.aktiv circle { stroke: #1d1d1d; stroke-width: 2.6; }
+.figur.liegt { opacity: 0.6; }
+.figur text { fill: #fff; font-size: 10px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.werkzeug-icon rect { fill: #fff; stroke: #888; stroke-width: 0.6; }
+.feld-knopf rect { fill: #2f6fb5; stroke: #fff; }
+.feld-knopf text { fill: #fff; font-size: 8.5px; text-anchor: middle; font-weight: 700; }
+.sammel-marker { font-size: 12px; }
+.ki-spur line { stroke: var(--farbe); stroke-width: 3; stroke-opacity: 0.8; }
+.ki-spur polygon { fill: var(--farbe); }
+.ki-spur .ki-ziel { fill: none; stroke: var(--farbe); stroke-width: 2; }
+
+.steuer { background: var(--karton); border-top: 1px solid var(--rand); padding: 8px 8px 6px; display: flex; flex-direction: column; gap: 6px; }
+.hinweis-zeile { font-size: 14px; font-weight: 600; min-height: 1.4em; }
+.aktionen { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.aktionen::-webkit-scrollbar { display: none; }
+.aktionen button { flex: none; white-space: nowrap; }
+.aktionen.wartet { opacity: 0.55; pointer-events: none; }
+
+.tafel { background: var(--tisch); border-top: 1px solid var(--rand); max-height: 34vh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
+.reiter { display: flex; gap: 4px; padding: 6px 8px 0; }
+.reiter button { flex: 1; min-height: 36px; padding: 4px; border-radius: 8px 8px 0 0; border-bottom: none; background: #e6dece; font-size: 14px; }
+.reiter button.an { background: var(--karton); font-weight: 700; }
+.reiter-inhalt { overflow-y: auto; background: var(--karton); padding: 8px; flex: 1; }
+
+.person { border-left: 5px solid var(--farbe); background: #fff; border-radius: 8px; padding: 6px 10px 8px; margin-bottom: 8px; box-shadow: var(--schatten); }
+.person.dran { outline: 2px solid var(--farbe); }
+.person header { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.person .punkt { background: var(--farbe); }
+.person .status { background: #f1e4c8; border-radius: 6px; padding: 0 6px; font-size: 12px; }
+.charakter { font-size: 13px; }
+.werte { display: flex; gap: 14px; font-size: 18px; letter-spacing: 1px; margin: 2px 0; flex-wrap: wrap; }
+.herzen .voll { color: var(--herz); } .energie .voll { color: var(--energie); }
+.werte .leer { color: #d8d0c0; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.chip { background: #f4efe4; border: 1px solid var(--rand); border-radius: 14px; padding: 2px 9px; font-size: 13px; min-height: 0; box-shadow: none; }
+.chip.karte { background: #efe8f5; border-color: #cbbcdc; }
+.protokoll { margin: 0; padding-left: 18px; font-size: 13px; }
+.protokoll li { margin-bottom: 3px; }
+.startreihe { margin: 0; padding-left: 4px; list-style: none; }
+.startreihe li { padding: 6px 4px; border-bottom: 1px solid var(--rand); }
+.startreihe li.dran { font-weight: 700; }
+.startreihe li.fertig { color: var(--leise); }
+.lobby-code { background: var(--karton); border-radius: 16px; padding: 22px 30px; box-shadow: var(--schatten); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lobby-code b { font-family: var(--titelschrift); font-size: 42px; letter-spacing: 2px; }
+
+/* ---------- Dialoge ---------- */
+dialog { border: none; border-radius: 14px; padding: 0; max-width: min(520px, 94vw); width: 100%; background: var(--karton); box-shadow: 0 12px 40px rgba(40, 30, 15, 0.35); }
+dialog::backdrop { background: rgba(40, 32, 20, 0.45); }
+.dialog-rahmen { padding: 14px 16px 16px; max-height: 86vh; overflow-y: auto; }
+dialog.decke { max-width: 380px; text-align: center; }
+.knopfreihe { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+.knopfspalte { display: flex; flex-direction: column; gap: 8px; }
+.karte-bild { display: block; max-width: 220px; width: 60%; margin: 6px auto; border-radius: 10px; box-shadow: var(--schatten); }
+.rezepte { list-style: none; margin: 0; padding: 0; }
+.rezepte li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--rand); }
+.rezepte li.aus { opacity: 0.6; }
+.rezepte .kosten { font-size: 13px; color: var(--primaer); }
+.rezepte .leise { font-size: 12px; }
+.handel-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stepper { display: grid; grid-template-columns: 1fr 36px 22px 36px; align-items: center; gap: 4px; margin-bottom: 4px; font-size: 13px; }
+.stepper button { min-height: 34px; padding: 0; }
+.stepper b { text-align: center; }
+.ergebnis { list-style: none; padding: 0; }
+.ergebnis li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--rand); }
+.ergebnis li b { margin-left: auto; }
+
+#meldung { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; background: #2b2b2b; color: #fff; padding: 10px 16px; border-radius: 10px; max-width: 92vw; transition: 0.25s; z-index: 50; pointer-events: none; font-size: 14px; }
+#meldung.sichtbar { opacity: 1; transform: translate(-50%, 0); }
+#meldung.fehler { background: var(--schlecht); }
+
+/* ---------- Breite Bildschirme: Brett links, Steuerung rechts ---------- */
+@media (min-width: 900px) {
+  .spiel { grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto auto minmax(0, 1fr); }
+  .kopf { grid-column: 1 / -1; }
+  .buehne { grid-row: 2 / 4; }
+  .steuer { border-left: 1px solid var(--rand); border-top: none; }
+  .aktionen { flex-wrap: wrap; overflow: visible; }
+  .tafel { max-height: none; border-left: 1px solid var(--rand); }
+}

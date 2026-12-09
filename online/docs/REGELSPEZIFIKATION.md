@@ -5,7 +5,7 @@ Einzige Regelquelle: **Spielanleitung v6** (36 Seiten, Stand 20.11.2026). Seiten
 Ausgangspunkt der Online-Version ist die Engine von Prototyp V13 (`v13/engine/`, Regelstand 11.11.2026, Anleitung v5). Diese Datei prüft jede Regel aus v6 gegen V13.
 
 - ✅ = V13 setzt die Regel schon so um, keine Änderung nötig
-- 🔧 = V13 weicht ab, wird in Phase 1 an v6 angepasst
+- 🔧 = V13 wich ab, in Phase 1 an v6 angepasst (Test in `test/v6.test.mjs`)
 - ❓ = in v6 nicht eindeutig, siehe `OFFENE_FRAGEN.md`
 
 ## 1. Material und Aufbau (S. 5–11)
@@ -84,7 +84,7 @@ Ausgangspunkt der Online-Version ist die Engine von Prototyp V13 (`v13/engine/`,
 | Ende: nach erster Flucht Runde fertig spielen (andere dürfen noch fliehen), Lava, PvP letzte Person, Koop alle K.O. | 33 | ✅ |
 | Sieg Koop gemeinsam, Team: zuerst geflohenes Team, gleiche Runde «nicht verloren». PvP: zuerst geflohen oder letzte Person | 33 | ✅ |
 
-## Zusammenfassung der Änderungen für Phase 1
+## Zusammenfassung der Änderungen (Phase 1, umgesetzt)
 
 1. Lagerfeuer heilt +2 Herzen beim Betreten und beim Stehenbleiben.
 2. Abbauen beendet den Zug sofort, danach kein Bauen mehr.
@@ -95,4 +95,4 @@ Ausgangspunkt der Online-Version ist die Engine von Prototyp V13 (`v13/engine/`,
 7. Startfeld wird nach dem Wurf gewählt (Reihenfolge nach Wurf).
 8. Karten- und Tageskartentexte an v6 angleichen.
 
-Jede Änderung bekommt einen eigenen Test (`node --test`) mit Seitenverweis.
+Jede Änderung hat einen eigenen Test mit Seitenverweis in `test/v6.test.mjs`. Alle Werte stehen in `config/config.json` (z. B. `zug.abbauBeendetZug`, `crafting.lagerfeuerHeilung`, `duelle.fernEnergie`, `duelle.teamPluendern`).
